@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #040812;
+  --color-surface: #0B1221;
+  --color-surface-elevated: #0F172A;
+  --color-border-subtle: #1E293B;
+  --color-electric: #0070F3;
+  --color-electric-hover: #005BB5;
+  --color-electric-light: #3898FF;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #040812;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #040812;
+    overflow-x: hidden;
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 28s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+.xevel-card-dark {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(11, 18, 33, 0.96) 100%);
+  border: 1px solid #1E293B;
+}
+
+.xevel-card-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 112, 243, 0.16), transparent 65%), #0B1221;
+  border: 1px solid #1E293B;
+}
+
+.xevel-hero-glow {
+  background:
+    radial-gradient(ellipse 60% 70% at 68% 45%, rgba(0, 112, 243, 0.24), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 25% 20%, rgba(0, 112, 243, 0.10), transparent 70%),
+    #040812;
+}
+
+.xevel-blue-glow-btn {
+  box-shadow: 0 0 22px rgba(0, 112, 243, 0.45);
+}
+
+.xevel-blue-glow-btn:hover {
+  box-shadow: 0 0 30px rgba(0, 112, 243, 0.68);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #040812;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
